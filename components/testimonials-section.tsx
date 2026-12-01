@@ -27,23 +27,6 @@ const testimonials = [
       },
     ],
   },
-  {
-    quote: [
-      'Quiero darle las gracias a Jaime, y a su equipo por la forma en la que han trabajado en este proyecto. Desde el principio han sabido orientar el desarrollo de manera eficiente, distribuyendo los recursos con inteligencia y guiando cada tarea para que todo quedara bien cubierto.',
-      'He aprendido mucho con vosotros, especialmente a priorizar lo más importante semana a semana con el método Scrum, lo que nos ha permitido avanzar con claridad y mantener un buen ritmo de trabajo.',
-      'El conocimiento senior que aportas, no solo como full stack developer sino como un apasionado de la programación optimizada, se refleja en cada detalle. Esa visión de constante aprendizaje y búsqueda de la perfección se transmite también al equipo, y se nota en los resultados.',
-      'Gracias por la implicación, la profesionalidad y el compromiso que demostráis.',
-      'Siento que con el equipo podemos crear y desarrollar proyectos de cualquier envergadura. Es un verdadero placer trabajar con vosotros.',
-    ],
-    translation: [],
-    authors: [
-      {
-        name: 'Arkady Grigoryan Melikstyan',
-        position: 'CEO @ AGILE REGISTRATIONS PTY LTD',
-        url: 'https://abn-register.com.au/',
-      },
-    ],
-  },
   // {
   //   quote:
   //     "Working with Kaidev has been a game-changer for our development process. Their focus on continuous improvement aligned perfectly with our company values.",
@@ -146,47 +129,49 @@ const TestimonialsSection = () => {
               </div>
             </div>
 
-            <div className="relative z-10 mt-10 flex items-center justify-center gap-2 md:gap-4">
-              <button
-                type="button"
-                onClick={prevTestimonial}
-                aria-label="Previous testimonial"
-                className={`${controlClass} bg-tealDeep/10 hover:bg-tealDeep/20`}
-              >
-                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
-              </button>
+            {testimonials.length > 1 && (
+              <div className="relative z-10 mt-10 flex items-center justify-center gap-2 md:gap-4">
+                <button
+                  type="button"
+                  onClick={prevTestimonial}
+                  aria-label="Previous testimonial"
+                  className={`${controlClass} bg-tealDeep/10 hover:bg-tealDeep/20`}
+                >
+                  <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+                </button>
 
-              <div className="flex items-center gap-1">
-                {testimonials.map((_, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => setCurrentIndex(index)}
-                    aria-label={`Go to testimonial ${index + 1}`}
-                    aria-current={index === currentIndex ? 'true' : undefined}
-                    className={`${controlClass} hover:bg-tealDeep/10`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`block h-2.5 w-2.5 rounded-full transition-colors ${
-                        index === currentIndex
-                          ? 'bg-tealDeep'
-                          : 'bg-tealDeep/30 hover:bg-tealDeep/50'
-                      }`}
-                    />
-                  </button>
-                ))}
+                <div className="flex items-center gap-1">
+                  {testimonials.map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => setCurrentIndex(index)}
+                      aria-label={`Go to testimonial ${index + 1}`}
+                      aria-current={index === currentIndex ? 'true' : undefined}
+                      className={`${controlClass} hover:bg-tealDeep/10`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`block h-2.5 w-2.5 rounded-full transition-colors ${
+                          index === currentIndex
+                            ? 'bg-tealDeep'
+                            : 'bg-tealDeep/30 hover:bg-tealDeep/50'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={nextTestimonial}
+                  aria-label="Next testimonial"
+                  className={`${controlClass} bg-tealDeep/10 hover:bg-tealDeep/20`}
+                >
+                  <ChevronRight aria-hidden="true" className="h-5 w-5" />
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={nextTestimonial}
-                aria-label="Next testimonial"
-                className={`${controlClass} bg-tealDeep/10 hover:bg-tealDeep/20`}
-              >
-                <ChevronRight aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
+            )}
           </div>
         </div>
       </div>
